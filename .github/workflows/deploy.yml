@@ -23,7 +23,7 @@ jobs:
             dockerfile: apps/web/Dockerfile
           - service: api
             image: ghcr.io/ericjypark/bookmarket-v2-api
-            dockerfile: services/api/Dockerfile
+            dockerfile: services/core/Dockerfile
           - service: metadata-worker
             image: ghcr.io/ericjypark/bookmarket-v2-metadata-worker
             dockerfile: services/metadata-worker/Dockerfile
@@ -103,6 +103,9 @@ jobs:
 
             if [ -n "${METADATA_WORKER_HOST_RESOLVE_OVERRIDES:-}" ]; then
               $KUBECTL -n bookmarket set env deployment/metadata-worker \
+                METADATA_WORKER_HOST_RESOLVE_OVERRIDES="$METADATA_WORKER_HOST_RESOLVE_OVERRIDES"
+              # services/core fetches metadata in-process, so the API needs the same overrides.
+              $KUBECTL -n bookmarket set env deployment/api \
                 METADATA_WORKER_HOST_RESOLVE_OVERRIDES="$METADATA_WORKER_HOST_RESOLVE_OVERRIDES"
             fi
 
