@@ -18,7 +18,7 @@ const services = [
   {
     name: 'api',
     image: 'ghcr.io/ericjypark/bookmarket-v2-api',
-    dockerfile: 'services/api/Dockerfile',
+    dockerfile: 'services/core/Dockerfile',
     requiredBuildArgs: [],
     terraformVariable: 'api_image'
   },

@@ -64,6 +64,9 @@ jobs:
       - name: Test metadata worker
         run: pnpm test:metadata-worker
 
+      - name: Test core backend
+        run: pnpm test:core
+
       - name: Verify Docker Compose stack
         run: pnpm compose:verify
 

@@ -25,7 +25,7 @@ jobs:
             dockerfile: apps/web/Dockerfile
           - service: api
             image: ghcr.io/ericjypark/bookmarket-v2-api
-            dockerfile: services/api/Dockerfile
+            dockerfile: services/core/Dockerfile
           - service: metadata-worker
             image: ghcr.io/ericjypark/bookmarket-v2-metadata-worker
             dockerfile: services/metadata-worker/Dockerfile
